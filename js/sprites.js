@@ -1,139 +1,152 @@
 'use strict';
-// Pixel-art du jeu, définie sous forme de grilles de caractères.
+// Pixel-art de BORILA BORILLA, défini sous forme de grilles de caractères.
 // Chaque caractère correspond à une couleur de la palette ('.' = transparent).
-window.KikoSprites = (() => {
-  const PAL = {
-    k: '#2a1a12', // contour
-    o: '#f28c28', // pelage orange
-    d: '#b85a12', // orange foncé
-    w: '#fff4e0', // blanc crème
-    e: '#1a1a1a', // yeux / nez
-    g: '#3cb371', // écharpe
-    G: '#23824f', // écharpe foncée
-    l: '#9b5de5', // gloop (violet)
-    m: '#6a3bb0', // gloop foncé
-    s: '#5b3a29', // piquants
-    b: '#d9a066', // museau hérisson
-    c: '#4cc9f0', // gemme
-    C: '#277da1', // gemme foncée
-    p: '#ff8fab', // joues
+window.BorilaSprites = (() => {
+  const BASE = {
+    k: '#1e1410', // contour
+    e: '#111111', // yeux
+    w: '#ffffff',
+    s: '#6b3f22', // peau
+    S: '#4f2d18', // peau ombrée
+    f: '#222222', // chaussures
   };
-  const POWER_PAL = Object.assign({}, PAL, { g: '#ffd23f', G: '#e09a00' });
 
-  // --- Kiko, le petit renard (16x16, regarde à droite) ---
+  // --- Gabarit d'un personnage (16x16, regarde à droite) ---
   const HEAD = [
-    '..k.....k.......',
-    '.kok...kok......',
-    '.kookkkkook.....',
-    '.kooooooooook...',
-    'kooooooeooeok...',
-    'koooopoeooeook..',
-    'koooooowwwwwwek.',
-    '.kooooowwwwwwk..',
-  ];
-  const BODY = [
-    '..kggggggggk....',
-    'dkkGgggggGgk....',
-    'dokooowwwwook...',
-    '.dkooowwwwook...',
-    '..kooowwwwook...',
-  ];
-  const LEGS = {
-    idle: ['..kddk..kddk....', '..kkkk..kkkk....', '................'],
-    walk1: ['.kddk.....kddk..', '.kkkk.....kkkk..', '................'],
-    walk2: ['....kddkddk.....', '....kkkkkkk.....', '................'],
-    jump: ['.kddk....kddk...', 'kkk.......kkk...', '................'],
-  };
-  // Tête (8 lignes) + corps (5) + jambes (3) = 16 lignes.
-  const hero = {};
-  for (const k in LEGS) hero[k] = HEAD.concat(BODY, LEGS[k]);
-
-  // --- Gloop, la gelée violette ---
-  const SLIME1 = [
-    '................',
-    '................',
-    '................',
     '................',
     '.....kkkkkk.....',
-    '...kkllllllkk...',
-    '..kllllllllllk..',
-    '.kllwwllllwwllk.',
-    '.kllwellllwellk.',
-    'kllllllllllllllk',
-    'kllllllllllllllk',
-    'klllllkkkklllllk',
-    'kllllllllllllllk',
-    'kmmmmmmmmmmmmmmk',
-    '.kmmmmmmmmmmmmk.',
-    '..kkkkkkkkkkkk..',
+    '....khhhhhhk....',
+    '...khhhhhhhhk...',
+    '...khsssssssk...',
+    '...kSsssswesk...',
+    '...kSsssssssk...',
+    '....kSsseesk....',
   ];
-  const SLIME2 = [
-    '................',
-    '................',
-    '................',
-    '................',
-    '................',
-    '......kkkk......',
-    '...kkkllllkkk...',
-    '.kkllllllllllkk.',
-    'kllwwllllllwwllk',
-    'kllwellllllwellk',
-    'kllllllllllllllk',
-    'klllllkkkklllllk',
-    'kllllllllllllllk',
-    'kmmmmmmmmmmmmmmk',
-    'kmmmmmmmmmmmmmmk',
-    '.kkkkkkkkkkkkkk.',
+  const BODY = [
+    '....kttttttk....',
+    '...kttttttttk...',
+    '...ktTttttTsk...',
+    '...ksTttttTsk...',
+    '....kppppppk....',
   ];
-  const SLIME_FLAT = [
-    '................', '................', '................', '................',
-    '................', '................', '................', '................',
-    '................', '................', '................', '................',
-    '..kkkkkkkkkkkk..',
-    '.kllwkllllkwllk.',
-    'kmmmmmmmmmmmmmmk',
-    'kkkkkkkkkkkkkkkk',
-  ];
+  const LEGS = {
+    idle: ['....kppkkppk....', '....kpk..kpk....', '...kffk..kffk...'],
+    walk1: ['...kppk..kppk...', '..kpk.....kpk...', '.kffk.....kffk..'],
+    walk2: ['....kppppk......', '.....kppk.......', '.....kffk.......'],
+    jump: ['...kppk.kppk....', '..kffk...kpk....', '.........kffk...'],
+  };
 
-  // --- Piquo, le hérisson (on ne peut pas lui sauter dessus !) ---
-  const HEDGE1 = [
+  // --- Les 7 personnages ---
+  const LOOKS = {
+    talata: { // Talata Yöndo : casquette rouge
+      pal: { h: '#151515', t: '#2a9d8f', T: '#1f7a6f', p: '#264653', a: '#e63946', A: '#a4161a' },
+      rows: { 1: '.....kkkkkk.....', 2: '....kaaaaaak....', 3: '...kaaaaaaaaAAk.' },
+    },
+    satan: { // Satan : petites cornes et tenue rouge
+      pal: { h: '#151515', t: '#c1121f', T: '#8d0b16', p: '#1b1b1b', b: '#ff4d4d' },
+      rows: { 0: '....b......b....', 1: '....bkkkkkkb....' },
+      pix: [[12, 7, 'h'], [11, 7, 'h']],
+    },
+    kepler: { // Kepler : coupe afro et lunettes
+      pal: { h: '#2b2b2b', t: '#f1f3f5', T: '#c9ced3', p: '#6c584c', b: '#8d99ae' },
+      rows: { 1: '....kkkkkkkk....', 2: '...khhhhhhhhk...', 3: '..khhhhhhhhhhk..', 5: '...kSssbbbebk...' },
+    },
+    king: { // King Boob : couronne et cape royale
+      pal: { h: '#151515', t: '#7b2cbf', T: '#5a189a', p: '#240046', y: '#ffd23f', Y: '#e09a00' },
+      rows: { 0: '....y.y..y.y....', 1: '....yYyyyyYy....', 2: '....kyyyyyyk....' },
+    },
+    dg: { // DG : costume, cravate et lunettes noires
+      pal: { h: '#0d0d0d', t: '#1d3557', T: '#14213d', p: '#14213d', b: '#000000', r: '#d62828' },
+      rows: { 5: '...kSsssbbbbk...' },
+      pix: [[8, 8, 'w'], [8, 9, 'r'], [8, 10, 'r'], [8, 11, 'r']],
+    },
+    gnash: { // Gnash Baba : kufi blanc, barbe et boubou
+      pal: { h: '#151515', t: '#4895ef', T: '#2f6fd1', p: '#4895ef', a: '#f1faee', g: '#cfcfcf' },
+      rows: { 1: '.....aaaaaa.....', 2: '....kaaaaaak....', 6: '...kSssssgggk...', 7: '....kggggggk....' },
+    },
+    kitila: { // Kitila : maillot jaune, bandeau rouge
+      pal: { h: '#151515', t: '#fcd116', T: '#d4ac0d', p: '#009460', r: '#ce1126' },
+      rows: { 3: '...krrrrrrrrk...' },
+    },
+  };
+
+  // --- Ennemis ---
+  const RAT1 = [
     '................', '................', '................', '................',
+    '................', '................',
+    '...........kk...',
+    '..........kGGk..',
+    '...kkkkkkkgggk..',
+    '..kggggggggggekk',
+    '.kgggggggggggggp',
+    'pkGggggggggggkk.',
+    'p.kGGGGGGGGGk...',
+    '.p.kGk...kGk....',
+    '..pkkk...kkk....',
     '................',
-    '...k.k.k.k......',
-    '..kskskskskk....',
-    '.kssssssssssk...',
-    'kssssssssssbbk..',
-    'ksssssssssbbwek.',
-    'ksssssssssbbbbbk',
-    'ksssssssssbbbbek',
-    '.kssssssbbbbbbk.',
-    '..kkbbkkkkbbkk..',
-    '...kbbk..kbbk...',
-    '....kk....kk....',
   ];
-  const HEDGE2 = HEDGE1.slice(0, 13).concat([
-    '..kkkbbkkbbkkk..',
-    '....kbbkkbbk....',
-    '.....kk..kk.....',
+  const RAT2 = RAT1.slice(0, 12).concat([
+    'p.kGGGGGGGGGk...',
+    '.p..kGk.kGk.....',
+    '..p.kkk.kkk.....',
+    '................',
   ]);
-
-  // --- Gemme étoile (pouvoir : double saut + protection) ---
-  const GEM = [
+  const RAT_FLAT = [
+    '................', '................', '................', '................',
+    '................', '................', '................', '................',
+    '................', '................', '................', '................',
     '................',
-    '....kkkkkkkk....',
-    '...kwwccccCCk...',
-    '..kwwccccccCCk..',
+    '..kkkkkkkkkkkkk.',
+    'pkgggggggggxgxgp',
     '.kkkkkkkkkkkkkk.',
-    '.kwccccccccccCk.',
-    '..kwccccccccCk..',
-    '...kwcccccccCk..',
-    '....kwccccCk....',
-    '.....kwccCk.....',
-    '......kcCk......',
-    '.......kk.......',
   ];
+  const GOAT1 = [
+    '................',
+    '................',
+    '...........kk...',
+    '..........kbbk..',
+    '...........kkwk.',
+    '..........kwwwwk',
+    '..........kwewwk',
+    '..kkkkkkkkkwwwk.',
+    '.kwwwwwwwwwwwk..',
+    'kwwwnnwwwwwwk...',
+    'kwwnnnwwwwwwk...',
+    'kwwwwwwwwwwwk...',
+    '.kwwkkkkkkwwk...',
+    '.kwk.....kwk....',
+    '.kwk.....kwk....',
+    '.kkk.....kkk....',
+  ];
+  const GOAT2 = GOAT1.slice(0, 12).concat([
+    '.kwwkkkkkkwwk...',
+    '..kwk...kwk.....',
+    '..kwk...kwk.....',
+    '..kkk...kkk.....',
+  ]);
+  const ENEMY_PAL = {
+    k: '#1e1410', g: '#8d8a87', G: '#5f5b57', e: '#111', p: '#f4a3b4', x: '#3a3a3a',
+    w: '#f1ede4', n: '#8b5a2b', b: '#cbb994',
+  };
 
-  function make(rows, pal = PAL) {
+  // --- Mangue d'or (bonus : double saut + protection) ---
+  const MANGO = [
+    '........k.......',
+    '.......kGGk.....',
+    '......kGGk......',
+    '....kkkkkk......',
+    '...kooywyyk.....',
+    '..kooywyyyyk....',
+    '..koyyyyyyyk....',
+    '..kyyyyyyyyyk...',
+    '..kryyyyyyyyk...',
+    '...krryyyyyk....',
+    '....krrrryk.....',
+    '.....kkkkk......',
+  ];
+  const MANGO_PAL = { k: '#3b2200', G: '#38b000', o: '#ff9f1c', y: '#ffd23f', w: '#fff6c8', r: '#f77f00' };
+
+  function make(rows, pal) {
     const c = document.createElement('canvas');
     c.width = 16;
     c.height = rows.length;
@@ -155,18 +168,29 @@ window.KikoSprites = (() => {
   }
   const pair = (rows, pal) => { const r = make(rows, pal); return { r, l: flip(r) }; };
 
-  function build() {
-    const out = { hero: {}, heroPower: {} };
-    for (const k in hero) {
-      out.hero[k] = pair(hero[k], PAL);
-      out.heroPower[k] = pair(hero[k], POWER_PAL);
+  function charRows(id, pose) {
+    const look = LOOKS[id];
+    const rows = HEAD.concat(BODY, LEGS[pose]);
+    for (const i in look.rows || {}) rows[i] = look.rows[i];
+    for (const [x, y, c] of look.pix || []) {
+      rows[y] = rows[y].slice(0, x) + c + rows[y].slice(x + 1);
     }
-    out.slime = [pair(SLIME1), pair(SLIME2)];
-    out.slimeFlat = pair(SLIME_FLAT);
-    out.hedge = [pair(HEDGE1), pair(HEDGE2)];
-    out.gem = make(GEM);
+    return rows;
+  }
+
+  function build() {
+    const out = { chars: {} };
+    for (const id in LOOKS) {
+      const pal = Object.assign({}, BASE, LOOKS[id].pal);
+      out.chars[id] = {};
+      for (const pose in LEGS) out.chars[id][pose] = pair(charRows(id, pose), pal);
+    }
+    out.rat = [pair(RAT1, ENEMY_PAL), pair(RAT2, ENEMY_PAL)];
+    out.ratFlat = pair(RAT_FLAT, ENEMY_PAL);
+    out.goat = [pair(GOAT1, ENEMY_PAL), pair(GOAT2, ENEMY_PAL)];
+    out.mango = make(MANGO, MANGO_PAL);
     return out;
   }
 
-  return { PAL, build, rows: { hero, GEM } };
+  return { build, ids: Object.keys(LOOKS) };
 })();

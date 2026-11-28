@@ -24,7 +24,7 @@ body { position: fixed; inset: 0; }
 }
 .ico { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
 .ico.coin { background: radial-gradient(circle at 35% 35%, #fff3b0, #ffd23f 45%, #b07800); }
-.ico.fox { background: #f28c28; border-radius: 3px 3px 50% 50%; box-shadow: inset 0 -4px 0 #fff4e0; }
+.face { width: 18px; height: 18px; image-rendering: pixelated; margin: -2px 0; }
 
 #topBtns {
   position: absolute; z-index: 15; display: flex; gap: 8px;
@@ -84,8 +84,36 @@ body.in-menu #touch { display: none; }
   overflow-y: auto; touch-action: pan-y;
 }
 #menu.hidden { display: none; }
+#menu.title {
+  background:
+    linear-gradient(rgba(25, 12, 8, 0.25), rgba(25, 12, 8, 0.7)),
+    url(assets/sangoyah-pixel.png) center / cover no-repeat;
+}
+#menu.list { justify-content: flex-start; padding-top: max(16px, env(safe-area-inset-top)); padding-bottom: 24px; }
+#menu.list > * { flex-shrink: 0; }
+#menu h2 { margin: 4px 0; font-size: 24px; font-weight: 900; color: #ffb347; text-shadow: 0 3px 0 #000; }
+#menu .tag { font-size: 16px; font-weight: 800; color: #fff4e0; text-shadow: 0 2px 0 #000; }
+#menu .tag::after { content: ''; display: block; width: 72px; height: 6px; margin: 8px auto 4px;
+  background: linear-gradient(90deg, #ce1126 33%, #fcd116 33% 66%, #009460 66%); border-radius: 3px; }
+.cards { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 900px; }
+@media (max-width: 720px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+#menu .card {
+  min-width: 0; width: auto; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  font-size: 13px; color: #fff; background: rgba(255,255,255,0.1); box-shadow: 0 4px 0 rgba(0,0,0,0.4);
+  border: 2px solid transparent;
+}
+#menu .card.sel { border-color: #ffd23f; background: rgba(255, 210, 63, 0.18); }
+#menu .card img { width: 48px; height: 48px; image-rendering: pixelated; }
+#menu .card .stats { font-size: 9px; font-weight: 700; color: #ffe08a; letter-spacing: 1px; line-height: 1.4; }
+#menu .card em { font-size: 10px; font-weight: 600; font-style: normal; opacity: 0.85; line-height: 1.3; }
+.stages { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; width: 100%; max-width: 760px; }
+#menu .stage {
+  min-width: 0; padding: 8px 6px; font-size: 15px; display: flex; flex-direction: column; align-items: center;
+}
+#menu .stage small { font-size: 10px; font-weight: 700; opacity: 0.75; }
+#menu .stage:disabled { background: rgba(255,255,255,0.12); color: #fff; box-shadow: none; opacity: 0.6; }
 #menu h1 {
-  margin: 0 0 6px; font-size: clamp(40px, 11vh, 76px); font-weight: 900; letter-spacing: 2px;
+  margin: 0 0 6px; font-size: clamp(36px, 12vh, 72px); line-height: 0.95; font-weight: 900; letter-spacing: 2px;
   color: #ffb347; text-shadow: 0 4px 0 #8a3f00, 0 8px 0 rgba(0,0,0,0.35);
 }
 #menu h1.red { color: #ff6b6b; text-shadow: 0 4px 0 #7a1010, 0 8px 0 rgba(0,0,0,0.35); }

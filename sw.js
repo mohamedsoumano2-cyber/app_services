@@ -1,9 +1,9 @@
 // Service worker : met le jeu en cache pour jouer hors-ligne.
-const CACHE = 'kiko-v1';
+const CACHE = 'borila-v2';
 const FILES = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
   'js/sprites.js', 'js/game.js',
-  'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
+  'assets/sangoyah-pixel.png', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
 
 self.addEventListener('install', (e) => {
