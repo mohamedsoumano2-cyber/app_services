@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Kiko – l'aventure du petit renard</title>
+  <meta name="description" content="Un jeu de plateforme rétro jouable sur iPhone.">
+  <meta name="theme-color" content="#1b1430">
+  <!-- iOS : mode plein écran quand le jeu est ajouté à l'écran d'accueil -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kiko">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud">
+    <span class="chip"><i class="ico fox"></i><b id="hLives">× 3</b></span>
+    <span class="chip"><i class="ico coin"></i><b id="hCoins">× 00</b></span>
+    <span class="chip"><b id="hScore">000000</b></span>
+    <span class="chip">Monde <b id="hWorld">1/3</b></span>
+  </div>
+  <div id="topBtns">
+    <button id="muteBtn" aria-label="Son">🔊</button>
+    <button id="pauseBtn" aria-label="Pause">⏸</button>
+  </div>
+
+  <div id="touch">
+    <div id="dpad"><div class="btn" id="bL">◀</div><div class="btn" id="bR">▶</div></div>
+    <div class="btn big" id="bJ">▲</div>
+  </div>
+
+  <div id="banner"></div>
+  <div id="menu" class="hidden"></div>
+  <div id="rotate"><div>📱↻</div><p>Tourne ton iPhone<br>en mode paysage</p></div>
+
+  <script src="js/sprites.js"></script>
+  <script src="js/game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
