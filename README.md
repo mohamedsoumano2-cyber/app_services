@@ -5,48 +5,58 @@ Le décor s'inspire de la rue de **Sangoyah** : route en latérite rouge, ciel b
 
 Écrit en HTML5 / JavaScript sans aucune dépendance : il tourne dans Safari et s'installe sur l'écran d'accueil comme une vraie app (plein écran, hors-ligne).
 
-## Les 16 stages
+## 80 stages dans 20 quartiers
 
-| # | Quartier | # | Quartier |
-|---|---|---|---|
-| 1 | Secta Koui | 9 | Dabompa |
-| 2 | Chicago | 10 | Dabondy |
-| 3 | Baghdad | 11 | Kissosso |
-| 4 | Bosquet | 12 | Gbessia |
-| 5 | Pente Ma | 13 | Tombolia |
-| 6 | Move Bas | 14 | Yimbaya |
-| 7 | Pobom | 15 | Tanéné |
-| 8 | Sangoyah | 16 | Matoto Centre |
-
-La difficulté augmente d'un stage à l'autre, et l'heure change : matin brumeux, midi, coucher de soleil, nuit avec les lampadaires.
-Chaque stage est généré à partir de son numéro (toujours le même), et un robot de test vérifie que les 16 sont franchissables.
+Chaque quartier est un monde de 4 stages (matin, midi, coucher de soleil, nuit) :
+Secta Koui, Chicago, Baghdad, Bosquet, Pente Ma, Move Bas, Pobom, Sangoyah, Dabompa, Dabondy,
+Kissosso, Gbessia, Tombolia, Yimbaya, Tanéné, Béhanzin, Simbaya, Enta, Enco 5, Matoto Centre.
+La difficulté et le nombre d'animaux augmentent au fil des stages. Un robot de test vérifie que les 80 sont franchissables.
 
 ## Les 7 personnages
 
-| Personnage | Look | Atout |
-|---|---|---|
-| **Talata Yöndo** | casquette rouge | équilibré |
-| **Satan** | petites cornes, tenue rouge | le plus rapide |
-| **Kepler** | afro et lunettes | saute le plus haut |
-| **King Boob** | couronne dorée | commence avec 5 vies |
-| **DG** | costume, cravate, lunettes noires | commence chaque stage avec la mangue d'or |
-| **Gnash Baba** | kufi blanc, barbe, boubou | attire les pièces comme un aimant |
-| **Kitila** | maillot jaune, bandeau rouge | rapide et agile |
+| Personnage | Atout |
+|---|---|
+| **Talata Yöndo** | équilibré |
+| **Satan** | le plus rapide |
+| **Kepler** | saute le plus haut |
+| **King Boob** | commence avec 5 vies |
+| **DG** | commence chaque stage avec la mangue d'or |
+| **Gnash Baba** | attire les pièces comme un aimant |
+| **Kitila** | rapide et agile |
 
-## Gameplay
+Quand un personnage attrape un fruit ou un pouvoir, il **sourit, lève le pouce** et dit merci (« Merci ! », « Barika ! »…).
 
-- **Rats** : on les écrase en sautant dessus. **Chèvres** : trop costaudes, il faut les éviter.
-- **Fers à béton** rouillés qui piquent, ravins, blocs de béton, escaliers.
-- **Blocs bonus** (étoile aux couleurs de la Guinée) : pièces ou **mangue d'or**. La mangue donne le **double saut**, permet de casser les parpaings et protège d'un coup.
-- 100 pièces = 1 vie. Une lampe de kiosque sert de point de sauvegarde au milieu du stage, et le drapeau de la Guinée marque l'arrivée.
-- Musique et bruitages générés en direct, bouton pour couper le son. Sauvegarde du meilleur score, des stages débloqués et du personnage choisi.
+## Super-pouvoirs (dans les blocs et les parpaings)
+
+| Pouvoir | Effet |
+|---|---|
+| 🥭 Mangue d'or | double saut |
+| 🌶️ Piment | lance des boules de feu (bouton 🔥) qui brûlent tous les animaux |
+| ⭐ Étoile | invincible 10 secondes |
+| 🧲 Aimant | attire les pièces 15 secondes |
+| ⚡ Éclair | super vitesse 12 secondes |
+
+Tout le monde peut casser les parpaings, et ils cachent pièces, fruits et pouvoirs. 8 fruits à ramasser
+(banane, orange, ananas, papaye, avocat, noix de coco, pastèque, goyave) : 10 fruits = 1 vie.
+
+## Les animaux
+
+Rats, chiens (qui te poursuivent), poulets (qui sautillent), serpents et chauves-souris : on les écrase en sautant dessus.
+Chèvres et crabes : trop costauds pour être écrasés, il faut les éviter ou les brûler avec le piment.
+
+## Options
+
+- **Musique** : musique du jeu ou **ta propre musique** (bouton « Importer ma musique », fichier MP3/M4A choisi sur le téléphone, gardé sur l'appareil et joué en boucle), volumes séparés pour la musique et les effets.
+- **Commandes** : grandes zones ou boutons précis, mode gaucher, taille et visibilité des boutons, touches du clavier personnalisables.
+- **Jeu** : nombre d'ennemis (normal, beaucoup, énormément), mode super-héros (feu + double saut dès le départ).
 
 ## Commandes
 
 | iPhone (tactile) | Clavier |
 |---|---|
-| Moitié gauche de l'écran : ◀ ▶ se déplacer | ← → (ou Q/A, D) |
-| Moitié droite de l'écran : sauter (appui long = saut plus haut) | Espace / ↑ / Z / W |
+| Moitié gauche de l'écran : ◀ ▶ se déplacer | ← → (ou A, D) |
+| Moitié droite de l'écran : sauter (appui long = saut plus haut) | Espace / ↑ |
+| Bouton 🔥 (avec le piment) : lancer du feu | X |
 | Bouton ⏸ en haut à droite | Échap / P |
 
 Le jeu se joue en **mode paysage**.
@@ -95,5 +105,5 @@ icons/                  icônes (régénérées par tools/make-icons.js)
 
 ## Ajouter un quartier ou un personnage
 
-- **Quartier** : ajouter son nom dans la liste `STAGES` de `js/game.js` (Béhanzin, Simbaya, Enta… par exemple). Le stage est généré automatiquement.
+- **Quartier** : ajouter son nom dans la liste `WORLDS` de `js/game.js`. Ses 4 stages sont générés automatiquement.
 - **Personnage** : ajouter son look dans `LOOKS` (`js/sprites.js`) et ses caractéristiques dans `CHARS` (`js/game.js`).

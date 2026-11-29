@@ -1,5 +1,5 @@
 // Service worker : met le jeu en cache pour jouer hors-ligne.
-const CACHE = 'borila-v2';
+const CACHE = 'borila-v3';
 const FILES = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
   'js/sprites.js', 'js/game.js',
