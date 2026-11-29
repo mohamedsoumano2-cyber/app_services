@@ -12,7 +12,7 @@ Secta Koui, Chicago, Baghdad, Bosquet, Pente Ma, Move Bas, Pobom, Sangoyah, Dabo
 Kissosso, Gbessia, Tombolia, Yimbaya, Tanéné, Béhanzin, Simbaya, Enta, Enco 5, Matoto Centre.
 La difficulté et le nombre d'animaux augmentent au fil des stages. Un robot de test vérifie que les 80 sont franchissables.
 
-## Les 7 personnages
+## Les 8 personnages
 
 | Personnage | Atout |
 |---|---|
@@ -23,6 +23,7 @@ La difficulté et le nombre d'animaux augmentent au fil des stages. Un robot de 
 | **DG** | commence chaque stage avec la mangue d'or |
 | **Gnash Baba** | attire les pièces comme un aimant |
 | **Kitila** | rapide et agile |
+| **Thoboy** | commence chaque stage avec le piment (feu) |
 
 Quand un personnage attrape un fruit ou un pouvoir, il **sourit, lève le pouce** et dit merci (« Merci ! », « Barika ! »…).
 
@@ -95,7 +96,7 @@ npx cap open ios
 ```
 index.html              page du jeu (méta iOS, HUD, commandes tactiles)
 style.css               mise en page, boutons, menus
-js/sprites.js           pixel-art : 7 personnages, rat, chèvre, mangue d'or
+js/sprites.js           pixel-art : 8 personnages, 7 animaux, fruits et pouvoirs
 js/game.js              moteur : physique, décor, générateur de stages, son, menus
 assets/sangoyah-pixel.png  photo de Sangoyah pixelisée (fond de l'écran titre)
 manifest.webmanifest    configuration de l'app installable

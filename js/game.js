@@ -27,6 +27,7 @@
     { id: 'dg', name: 'DG', desc: 'Commence chaque stage avec la mangue d\'or', speed: 0.97, jump: 0.97, startPower: true },
     { id: 'gnash', name: 'Gnash Baba', desc: 'Attire les pièces comme un aimant', speed: 1, jump: 1, magnet: true },
     { id: 'kitila', name: 'Kitila', desc: 'Petit, vif et agile', speed: 1.08, jump: 1.05 },
+    { id: 'thoboy', name: 'Thoboy', desc: 'Commence chaque stage avec le piment 🔥', speed: 1.02, jump: 1, startFire: true },
   ];
 
   // =====================================================================
@@ -775,6 +776,7 @@
     };
     if (G.keep) { p.double = G.keep.double; p.fire = G.keep.fire; }
     if (G.char.startPower) p.double = true;
+    if (G.char.startFire) p.fire = true;
     if (opts.superMode) { p.double = true; p.fire = true; }
     return p;
   }

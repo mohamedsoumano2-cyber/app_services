@@ -96,7 +96,7 @@ body.in-menu #touch { display: none; }
 #menu .tag { font-size: 16px; font-weight: 800; color: #fff4e0; text-shadow: 0 2px 0 #000; }
 #menu .tag::after { content: ''; display: block; width: 72px; height: 6px; margin: 8px auto 4px;
   background: linear-gradient(90deg, #ce1126 33%, #fcd116 33% 66%, #009460 66%); border-radius: 3px; }
-.cards { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 900px; }
+.cards { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; width: 100%; max-width: 900px; }
 @media (max-width: 720px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 #menu .card {
   min-width: 0; width: auto; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px;

@@ -67,6 +67,12 @@ window.BorilaSprites = (() => {
       pal: { h: '#151515', t: '#4895ef', T: '#2f6fd1', p: '#4895ef', a: '#f1faee', g: '#cfcfcf' },
       rows: { 1: '.....aaaaaa.....', 2: '....kaaaaaak....', 6: '...kSssssgggk...', 7: '....kggggggk....' },
     },
+    thoboy: { // Thoboy : dreadlocks, maillot vert, chaîne en or, baskets blanches
+      pal: { h: '#2a1c12', t: '#2d6a4f', T: '#1f4e3a', p: '#3a6ea5', f: '#f1f1f1', y: '#ffd23f' },
+      rows: { 2: '....khhhhhhk....', 3: '..khhhhhhhhhk...' },
+      pix: [[2, 4, 'h'], [2, 5, 'h'], [2, 6, 'h'], [2, 7, 'h'], [3, 8, 'h'], [1, 5, 'h'], [1, 6, 'h'],
+        [6, 8, 'y'], [9, 8, 'y'], [7, 9, 'y'], [8, 9, 'y']],
+    },
     kitila: { // Kitila : maillot jaune, bandeau rouge
       pal: { h: '#151515', t: '#fcd116', T: '#d4ac0d', p: '#009460', r: '#ce1126' },
       rows: { 3: '...krrrrrrrrk...' },
